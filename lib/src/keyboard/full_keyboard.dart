@@ -78,7 +78,8 @@ class _FullKeyboardState extends State<FullKeyboard> {
     if (_layouts.isEmpty) {
       _layouts = const [KeyboardLayout.english];
     }
-    final preferredCode = widget.initialLayoutCode ??
+    final preferredCode =
+        widget.initialLayoutCode ??
         (DesktopVirtualKeyboard.rememberLayout ? _sessionLayoutCode : null);
     _layout = _layouts.firstWhere(
       (l) => l.code == preferredCode,
@@ -103,7 +104,8 @@ class _FullKeyboardState extends State<FullKeyboard> {
 
   void _tapShift() {
     final now = DateTime.now();
-    final isDoubleTap = _lastShiftTap != null &&
+    final isDoubleTap =
+        _lastShiftTap != null &&
         now.difference(_lastShiftTap!) < const Duration(milliseconds: 350);
     _lastShiftTap = now;
     setState(() {
@@ -158,12 +160,14 @@ class _FullKeyboardState extends State<FullKeyboard> {
     VoidCallback? onLongPress,
     Color? backgroundColor,
     double? width,
+    bool isSubmit = false,
   }) {
     return VKKey(
       theme: t,
       width: width ?? t.keyWidth,
       height: t.keyHeight,
       backgroundColor: backgroundColor,
+      isSubmit: isSubmit,
       onTap: onTap,
       onLongPress: onLongPress,
       child: child,
@@ -176,13 +180,12 @@ class _FullKeyboardState extends State<FullKeyboard> {
     required VoidCallback onTap,
     Color? backgroundColor,
     double? width,
-  }) =>
-      _keyShell(
-        onTap: onTap,
-        width: width,
-        backgroundColor: backgroundColor ?? t.serviceKeyBackground,
-        child: child,
-      );
+  }) => _keyShell(
+    onTap: onTap,
+    width: width,
+    backgroundColor: backgroundColor ?? t.serviceKeyBackground,
+    child: child,
+  );
 
   Widget _buildKey(String key) {
     final alt = _numberMode ? null : _layout.longPressAlternatives[key];
@@ -335,6 +338,7 @@ class _FullKeyboardState extends State<FullKeyboard> {
                 onTap: widget.onSubmit,
                 width: _spanWidth(2),
                 backgroundColor: t.submitKeyBackground,
+                isSubmit: true,
                 child: Icon(
                   Icons.keyboard_return,
                   color: t.submitKeyTextColor ?? t.keyTextColor,

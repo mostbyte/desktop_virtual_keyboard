@@ -61,81 +61,81 @@ class VKTheme extends ThemeExtension<VKTheme> {
 
   /// Светлая тема по токенам редизайна (blue #1050BA, ink #00264D).
   factory VKTheme.light() => const VKTheme(
-        primaryColor: Color(0xFF1050BA),
-        backgroundColor: Color(0xFFF2F4F7),
-        hintColor: Color(0xFF71839B),
-        textColor: Color(0xFF00264D),
-        borderColor: Color(0xFFB9C3D6),
-        errorColor: Color(0xFFE51919),
-        minHeight: 52,
-        textSize: 15,
-        keyboardBackground: Color(0xFFFFFFFF),
-        keyboardBorderColor: Color(0xFFDCE2EC),
-        keyBackground: Color(0xFFF2F4F7),
-        serviceKeyBackground: Color(0xFFE3E9F1),
-        keyBorderColor: Color(0xFFDCE2EC),
-        keyPressedBackground: Color(0xFFE7EEFB),
-        keyPressedScale: 0.95,
-        keyActiveBackground: Color(0xFF1050BA),
-        keyActiveTextColor: Color(0xFFFFFFFF),
-        keyTextColor: Color(0xFF00264D),
-        keySecondaryTextColor: Color(0xFF71839B),
-        keyHintColor: Color(0xFF1050BA),
-        submitKeyBackground: Color(0xFF1050BA),
-        submitKeyTextColor: Color(0xFFFFFFFF),
-        backspaceKeyBackground: Color(0xFFE3E9F1),
-        backspaceKeyTextColor: Color(0xFF00264D),
-        keyWidth: 54,
-        keyHeight: 54,
-        numberKeyWidth: 96,
-        numberKeyHeight: 54,
-        keySpacing: 6,
-        keyTextSize: 19,
-        serviceKeyTextSize: 14,
-        keyBorderRadius: 10,
-        keyboardBorderRadius: 16,
-        keyboardPadding: 12,
-        fontFamily: 'IBM Plex Sans',
-      );
+    primaryColor: Color(0xFF1050BA),
+    backgroundColor: Color(0xFFF2F4F7),
+    hintColor: Color(0xFF71839B),
+    textColor: Color(0xFF00264D),
+    borderColor: Color(0xFFB9C3D6),
+    errorColor: Color(0xFFE51919),
+    minHeight: 52,
+    textSize: 15,
+    keyboardBackground: Color(0xFFFFFFFF),
+    keyboardBorderColor: Color(0xFFDCE2EC),
+    keyBackground: Color(0xFFF2F4F7),
+    serviceKeyBackground: Color(0xFFE3E9F1),
+    keyBorderColor: Color(0xFFDCE2EC),
+    keyPressedBackground: Color(0xFFE7EEFB),
+    keyPressedScale: 0.95,
+    keyActiveBackground: Color(0xFF1050BA),
+    keyActiveTextColor: Color(0xFFFFFFFF),
+    keyTextColor: Color(0xFF00264D),
+    keySecondaryTextColor: Color(0xFF71839B),
+    keyHintColor: Color(0xFF1050BA),
+    submitKeyBackground: Color(0xFF1050BA),
+    submitKeyTextColor: Color(0xFFFFFFFF),
+    backspaceKeyBackground: Color(0xFFE3E9F1),
+    backspaceKeyTextColor: Color(0xFF00264D),
+    keyWidth: 54,
+    keyHeight: 54,
+    numberKeyWidth: 96,
+    numberKeyHeight: 54,
+    keySpacing: 6,
+    keyTextSize: 19,
+    serviceKeyTextSize: 14,
+    keyBorderRadius: 10,
+    keyboardBorderRadius: 16,
+    keyboardPadding: 12,
+    fontFamily: 'IBM Plex Sans',
+  );
 
   /// Тёмная тема по токенам редизайна (blue #4C8DFF, card #182135).
   factory VKTheme.dark() => const VKTheme(
-        primaryColor: Color(0xFF4C8DFF),
-        backgroundColor: Color(0xFF0D1320),
-        hintColor: Color(0xFF8CA0BC),
-        textColor: Color(0xFFEAF0F9),
-        borderColor: Color(0xFF3C4A6E),
-        errorColor: Color(0xFFFF6B6B),
-        minHeight: 52,
-        textSize: 15,
-        keyboardBackground: Color(0xFF182135),
-        keyboardBorderColor: Color(0xFF293450),
-        keyBackground: Color(0xFF22304A),
-        serviceKeyBackground: Color(0xFF1B2740),
-        keyBorderColor: Color(0xFF293450),
-        keyPressedBackground: Color(0xFF1C2C4E),
-        keyPressedScale: 0.95,
-        keyActiveBackground: Color(0xFF4C8DFF),
-        keyActiveTextColor: Color(0xFF08142B),
-        keyTextColor: Color(0xFFEAF0F9),
-        keySecondaryTextColor: Color(0xFF8CA0BC),
-        keyHintColor: Color(0xFF4C8DFF),
-        submitKeyBackground: Color(0xFF4C8DFF),
-        submitKeyTextColor: Color(0xFF08142B),
-        backspaceKeyBackground: Color(0xFF1B2740),
-        backspaceKeyTextColor: Color(0xFFEAF0F9),
-        keyWidth: 54,
-        keyHeight: 54,
-        numberKeyWidth: 96,
-        numberKeyHeight: 54,
-        keySpacing: 6,
-        keyTextSize: 19,
-        serviceKeyTextSize: 14,
-        keyBorderRadius: 10,
-        keyboardBorderRadius: 16,
-        keyboardPadding: 12,
-        fontFamily: 'IBM Plex Sans',
-      );
+    primaryColor: Color(0xFF4C8DFF),
+    backgroundColor: Color(0xFF0D1320),
+    hintColor: Color(0xFF8CA0BC),
+    textColor: Color(0xFFEAF0F9),
+    borderColor: Color(0xFF3C4A6E),
+    errorColor: Color(0xFFFF6B6B),
+    minHeight: 52,
+    textSize: 15,
+    keyboardBackground: Color(0xFF182135),
+    keyboardBorderColor: Color(0xFF293450),
+    keyBackground: Color(0xFF22304A),
+    serviceKeyBackground: Color(0xFF1B2740),
+    keyBorderColor: Color(0xFF293450),
+    keyPressedBackground: Color(0xFF1C2C4E),
+    keyPressedScale: 0.95,
+    keyActiveBackground: Color(0xFF4C8DFF),
+    keyActiveTextColor: Color(0xFF08142B),
+    keyTextColor: Color(0xFFEAF0F9),
+    keySecondaryTextColor: Color(0xFF8CA0BC),
+    keyHintColor: Color(0xFF4C8DFF),
+    submitKeyBackground: Color(0xFF4C8DFF),
+    submitKeyTextColor: Color(0xFF08142B),
+    backspaceKeyBackground: Color(0xFF1B2740),
+    backspaceKeyTextColor: Color(0xFFEAF0F9),
+    keyWidth: 54,
+    keyHeight: 54,
+    numberKeyWidth: 96,
+    numberKeyHeight: 54,
+    keySpacing: 6,
+    keyTextSize: 19,
+    serviceKeyTextSize: 14,
+    keyBorderRadius: 10,
+    keyboardBorderRadius: 16,
+    keyboardPadding: 12,
+    fontFamily: 'IBM Plex Sans',
+  );
 
   /// Тема из контекста (`ThemeData.extensions`), иначе глобальная.
   static VKTheme of(BuildContext context) =>
@@ -322,9 +322,18 @@ class VKTheme extends ThemeExtension<VKTheme> {
   VKTheme lerp(ThemeExtension<VKTheme>? other, double t) {
     if (other is! VKTheme) return this;
     Color c(Color a, Color b) => Color.lerp(a, b, t)!;
-    Color? cn(Color? a, Color? b) => Color.lerp(a, b, t);
+    // null-поля сравниваем по значению, которое реально рисуется.
+    Color? cn(Color? a, Color? b, Color fa, Color fb) {
+      if (a == null && b == null) return null;
+      return Color.lerp(a ?? fa, b ?? fb, t);
+    }
+
     double d(double a, double b) => lerpDouble(a, b, t)!;
-    double? dn(double? a, double? b) => lerpDouble(a, b, t);
+    double? dn(double? a, double? b, double fa, double fb) {
+      if (a == null && b == null) return null;
+      return lerpDouble(a ?? fa, b ?? fb, t);
+    }
+
     final first = t < 0.5;
     return VKTheme(
       primaryColor: c(primaryColor, other.primaryColor),
@@ -335,18 +344,23 @@ class VKTheme extends ThemeExtension<VKTheme> {
       errorColor: c(errorColor, other.errorColor),
       minHeight: d(minHeight, other.minHeight),
       textSize: d(textSize, other.textSize),
-      highlightRequiredBorder:
-          first ? highlightRequiredBorder : other.highlightRequiredBorder,
+      highlightRequiredBorder: first
+          ? highlightRequiredBorder
+          : other.highlightRequiredBorder,
       keyboardBackground: c(keyboardBackground, other.keyboardBackground),
       keyBackground: c(keyBackground, other.keyBackground),
       keyActiveBackground: c(keyActiveBackground, other.keyActiveBackground),
       keyTextColor: c(keyTextColor, other.keyTextColor),
-      keySecondaryTextColor:
-          c(keySecondaryTextColor, other.keySecondaryTextColor),
+      keySecondaryTextColor: c(
+        keySecondaryTextColor,
+        other.keySecondaryTextColor,
+      ),
       keyActiveTextColor: c(keyActiveTextColor, other.keyActiveTextColor),
       submitKeyBackground: c(submitKeyBackground, other.submitKeyBackground),
-      backspaceKeyBackground:
-          c(backspaceKeyBackground, other.backspaceKeyBackground),
+      backspaceKeyBackground: c(
+        backspaceKeyBackground,
+        other.backspaceKeyBackground,
+      ),
       keyWidth: d(keyWidth, other.keyWidth),
       keyHeight: d(keyHeight, other.keyHeight),
       numberKeyWidth: d(numberKeyWidth, other.numberKeyWidth),
@@ -357,17 +371,44 @@ class VKTheme extends ThemeExtension<VKTheme> {
       keyboardBorderColor: c(keyboardBorderColor, other.keyboardBorderColor),
       keyboardBorderRadius: d(keyboardBorderRadius, other.keyboardBorderRadius),
       keyboardPadding: d(keyboardPadding, other.keyboardPadding),
-      serviceKeyBackground:
-          cn(serviceKeyBackground, other.serviceKeyBackground),
+      serviceKeyBackground: cn(
+        serviceKeyBackground,
+        other.serviceKeyBackground,
+        keyBackground,
+        other.keyBackground,
+      ),
       keyBorderColor: c(keyBorderColor, other.keyBorderColor),
-      keyPressedBackground:
-          cn(keyPressedBackground, other.keyPressedBackground),
+      keyPressedBackground: cn(
+        keyPressedBackground,
+        other.keyPressedBackground,
+        keyBackground,
+        other.keyBackground,
+      ),
       keyPressedScale: d(keyPressedScale, other.keyPressedScale),
-      keyHintColor: cn(keyHintColor, other.keyHintColor),
-      submitKeyTextColor: cn(submitKeyTextColor, other.submitKeyTextColor),
-      backspaceKeyTextColor:
-          cn(backspaceKeyTextColor, other.backspaceKeyTextColor),
-      serviceKeyTextSize: dn(serviceKeyTextSize, other.serviceKeyTextSize),
+      keyHintColor: cn(
+        keyHintColor,
+        other.keyHintColor,
+        keySecondaryTextColor,
+        other.keySecondaryTextColor,
+      ),
+      submitKeyTextColor: cn(
+        submitKeyTextColor,
+        other.submitKeyTextColor,
+        keyTextColor,
+        other.keyTextColor,
+      ),
+      backspaceKeyTextColor: cn(
+        backspaceKeyTextColor,
+        other.backspaceKeyTextColor,
+        keyTextColor,
+        other.keyTextColor,
+      ),
+      serviceKeyTextSize: dn(
+        serviceKeyTextSize,
+        other.serviceKeyTextSize,
+        keyTextSize * 0.8,
+        other.keyTextSize * 0.8,
+      ),
       fontFamily: first ? fontFamily : other.fontFamily,
     );
   }

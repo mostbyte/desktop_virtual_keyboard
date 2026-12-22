@@ -81,12 +81,14 @@ class _NumberKeyboardState extends State<NumberKeyboard> {
     required Widget child,
     required VoidCallback onTap,
     Color? backgroundColor,
+    bool isSubmit = false,
   }) {
     return VKKey(
       theme: t,
       width: t.numberKeyWidth,
       height: t.numberKeyHeight,
       backgroundColor: backgroundColor,
+      isSubmit: isSubmit,
       onTap: onTap,
       child: child,
     );
@@ -165,6 +167,7 @@ class _NumberKeyboardState extends State<NumberKeyboard> {
               _blank(),
               _buildSpecialKey(
                 backgroundColor: t.submitKeyBackground,
+                isSubmit: true,
                 onTap: widget.onSubmit,
                 child: Icon(
                   Icons.keyboard_return,

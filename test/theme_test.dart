@@ -117,4 +117,76 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
     });
   });
+
+  group('ревью', () {
+    test('lerp с null-полем идёт от фактически рисуемого цвета', () {
+      const a = VKTheme(keyBackground: Color(0xFF000000));
+      final b = VKTheme.light(); // serviceKeyBackground задан
+      final mid = a.lerp(b, 0.5);
+      expect(
+        mid.serviceKeyBackground,
+        Color.lerp(const Color(0xFF000000), b.serviceKeyBackground, 0.5),
+      );
+      // null с обеих сторон остаётся null
+      expect(a.lerp(a, 0.5).serviceKeyBackground, isNull);
+      expect(a.lerp(a, 0.5).serviceKeyTextSize, isNull);
+    });
+
+    testWidgets('Theme ниже Navigator: клавиатура берёт ту же тему',
+        (tester) async {
+      final controller = TextEditingController();
+      final focus = FocusNode();
+      await tester.pumpWidget(MaterialApp(
+        home: Theme(
+          data: ThemeData(extensions: [VKTheme.dark()]),
+          child: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => KeyboardOverlay.showKeyboard(
+                  context,
+                  owner: 'test',
+                  inputType: TextInputType.text,
+                  controller: controller,
+                  focusNode: focus,
+                  onVisibilityChanged: (_) {},
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      final material = tester.widget<Material>(
+        find
+            .ancestor(of: find.text('q'), matching: find.byType(Material))
+            .first,
+      );
+      expect(material.color, VKTheme.dark().keyBackground);
+      KeyboardOverlay.hideKeyboard();
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('дефолтные размеры: клавиша, padding панели, нет рамки',
+        (tester) async {
+      await tester.pumpWidget(_wrap(FullKeyboard(
+        onKeyPressed: (_) {},
+        onBackspace: () {},
+        onSubmit: () {},
+      )));
+      const t = VKTheme();
+      final box = tester.getSize(find
+          .ancestor(of: find.text('q'), matching: find.byType(SizedBox))
+          .first);
+      expect(box, Size(t.keyWidth, t.keyHeight));
+      final panel = tester.widget<Container>(find
+          .ancestor(of: find.text('q'), matching: find.byType(Container))
+          .last);
+      expect(panel.padding, const EdgeInsets.all(8));
+      final deco = panel.decoration! as BoxDecoration;
+      expect(deco.border, isNull);
+      expect(deco.borderRadius, BorderRadius.circular(16));
+    });
+  });
 }

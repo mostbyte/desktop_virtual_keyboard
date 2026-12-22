@@ -77,6 +77,11 @@ class KeyboardOverlay {
     }
 
     final overlayState = Overlay.of(context);
+    // Overlay лежит выше страницы: переносим темы поля (в т.ч. VKTheme).
+    final themes = InheritedTheme.capture(
+      from: context,
+      to: overlayState.context,
+    );
 
     Offset anchorOffset = Offset.zero;
     Size anchorSize = Size.zero;
@@ -91,23 +96,25 @@ class KeyboardOverlay {
     _listener = onVisibilityChanged;
 
     _overlayEntry = OverlayEntry(
-      builder: (context) => _KeyboardShell(
-        key: _shellKey,
-        anchor: anchorOffset,
-        anchorSize: anchorSize,
-        initialPosition:
-            DesktopVirtualKeyboard.rememberPosition ? _savedPosition : null,
-        placement: DesktopVirtualKeyboard.placement,
-        focusNode: focusNode,
-        onDragEnd: (position) => _savedPosition = position,
-        keyboard: _buildKeyboardFor(
-          inputType,
-          controller,
-          formatters,
-          focusNode,
-          onChanged,
-          onSubmit,
-          shuffleDigits,
+      builder: (context) => themes.wrap(_KeyboardShell(
+          key: _shellKey,
+          anchor: anchorOffset,
+          anchorSize: anchorSize,
+          initialPosition: DesktopVirtualKeyboard.rememberPosition
+              ? _savedPosition
+              : null,
+          placement: DesktopVirtualKeyboard.placement,
+          focusNode: focusNode,
+          onDragEnd: (position) => _savedPosition = position,
+          keyboard: _buildKeyboardFor(
+            inputType,
+            controller,
+            formatters,
+            focusNode,
+            onChanged,
+            onSubmit,
+            shuffleDigits,
+          ),
         ),
       ),
     );
@@ -235,8 +242,11 @@ class KeyboardOverlay {
       selection = TextSelection.collapsed(offset: current.text.length);
     }
 
-    final newText =
-        current.text.replaceRange(selection.start, selection.end, text);
+    final newText = current.text.replaceRange(
+      selection.start,
+      selection.end,
+      text,
+    );
     final candidate = TextEditingValue(
       text: newText,
       selection: TextSelection.collapsed(offset: selection.start + text.length),
@@ -244,7 +254,6 @@ class KeyboardOverlay {
     controller.value = _applyFormatters(current, candidate, formatters);
     onChanged?.call(controller.text);
   }
-
 
   /// Backspace: удаление выделения или символа перед курсором
   /// (суррогатные пары — целиком), с прогоном через [formatters]
@@ -273,7 +282,8 @@ class KeyboardOverlay {
 
     if (selection.start == 0) return;
 
-    var deleteFrom = selection.start -
+    var deleteFrom =
+        selection.start -
         (_isUtf16Surrogate(text.codeUnitAt(selection.start - 1)) ? 2 : 1);
     if (deleteFrom < 0) deleteFrom = 0;
 
@@ -307,7 +317,6 @@ class KeyboardOverlay {
     onChanged?.call(controller.text);
   }
 
-
   /// Сдвиг курсора на один символ (суррогатные пары — целиком).
   static void moveCursor(TextEditingController controller, int direction) {
     final text = controller.text;
@@ -322,8 +331,9 @@ class KeyboardOverlay {
     } else if (direction > 0 && offset < text.length) {
       offset += _isUtf16Surrogate(text.codeUnitAt(offset)) ? 2 : 1;
     }
-    controller.selection =
-        TextSelection.collapsed(offset: offset.clamp(0, text.length));
+    controller.selection = TextSelection.collapsed(
+      offset: offset.clamp(0, text.length),
+    );
   }
 
   static bool _isUtf16Surrogate(int value) {
@@ -372,7 +382,8 @@ class _KeyboardShellState extends State<_KeyboardShell>
   @override
   void initState() {
     super.initState();
-    _position = widget.initialPosition ??
+    _position =
+        widget.initialPosition ??
         Offset(
           widget.anchor.dx,
           widget.anchor.dy + widget.anchorSize.height + 10,
@@ -460,12 +471,14 @@ class _KeyboardShellState extends State<_KeyboardShell>
                   height: 25,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                      color: DesktopVirtualKeyboard.theme.primaryColor,
-                    ),
-                    color: Colors.white,
+                    border: Border.all(color: VKTheme.of(context).primaryColor),
+                    color: VKTheme.of(context).backgroundColor,
                   ),
-                  child: const Icon(Icons.close, size: 20),
+                  child: Icon(
+                    Icons.close,
+                    size: 20,
+                    color: VKTheme.of(context).textColor,
+                  ),
                 ),
               ),
             ),

@@ -12,6 +12,7 @@ class VKKey extends StatefulWidget {
     this.onTap,
     this.onLongPress,
     this.backgroundColor,
+    this.isSubmit = false,
   });
 
   final VKTheme theme;
@@ -21,6 +22,9 @@ class VKKey extends StatefulWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final Color? backgroundColor;
+
+  /// Клавиша Enter: цветная, без tint-подсветки при нажатии.
+  final bool isSubmit;
 
   @override
   State<VKKey> createState() => _VKKeyState();
@@ -34,9 +38,7 @@ class _VKKeyState extends State<VKKey> {
     final t = widget.theme;
     final radius = BorderRadius.circular(t.keyBorderRadius);
     final base = widget.backgroundColor ?? t.keyBackground;
-    final pressedColor = widget.backgroundColor == t.submitKeyBackground
-        ? null
-        : t.keyPressedBackground;
+    final pressedColor = widget.isSubmit ? null : t.keyPressedBackground;
     final showBorder = t.keyBorderColor.a > 0;
     return Padding(
       padding: EdgeInsets.all(t.keySpacing / 2),
