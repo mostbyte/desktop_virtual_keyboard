@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:desktop_virtual_keyboard/desktop_virtual_keyboard.dart';
+import 'package:desktop_virtual_keyboard/src/keyboard/vk_key.dart';
 
 /// Состояние клавиши Shift.
 enum ShiftState {
@@ -55,7 +56,7 @@ class _FullKeyboardState extends State<FullKeyboard> {
   /// Последняя выбранная раскладка — живёт, пока живо приложение.
   static String? _sessionLayoutCode;
 
-  VKTheme get t => DesktopVirtualKeyboard.theme;
+  VKTheme get t => VKTheme.of(context);
 
   late List<KeyboardLayout> _layouts;
   late KeyboardLayout _layout;
@@ -77,7 +78,8 @@ class _FullKeyboardState extends State<FullKeyboard> {
     if (_layouts.isEmpty) {
       _layouts = const [KeyboardLayout.english];
     }
-    final preferredCode = widget.initialLayoutCode ??
+    final preferredCode =
+        widget.initialLayoutCode ??
         (DesktopVirtualKeyboard.rememberLayout ? _sessionLayoutCode : null);
     _layout = _layouts.firstWhere(
       (l) => l.code == preferredCode,
@@ -102,7 +104,8 @@ class _FullKeyboardState extends State<FullKeyboard> {
 
   void _tapShift() {
     final now = DateTime.now();
-    final isDoubleTap = _lastShiftTap != null &&
+    final isDoubleTap =
+        _lastShiftTap != null &&
         now.difference(_lastShiftTap!) < const Duration(milliseconds: 350);
     _lastShiftTap = now;
     setState(() {
@@ -157,25 +160,32 @@ class _FullKeyboardState extends State<FullKeyboard> {
     VoidCallback? onLongPress,
     Color? backgroundColor,
     double? width,
+    bool isSubmit = false,
   }) {
-    return Padding(
-      padding: EdgeInsets.all(t.keySpacing / 2),
-      child: Material(
-        color: backgroundColor ?? t.keyBackground,
-        borderRadius: BorderRadius.circular(t.keyBorderRadius),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(t.keyBorderRadius),
-          onTap: onTap,
-          onLongPress: onLongPress,
-          child: SizedBox(
-            width: width ?? t.keyWidth,
-            height: t.keyHeight,
-            child: Center(child: child),
-          ),
-        ),
-      ),
+    return VKKey(
+      theme: t,
+      width: width ?? t.keyWidth,
+      height: t.keyHeight,
+      backgroundColor: backgroundColor,
+      isSubmit: isSubmit,
+      onTap: onTap,
+      onLongPress: onLongPress,
+      child: child,
     );
   }
+
+  /// Служебная клавиша (shift, backspace, язык, стрелки).
+  Widget _serviceShell({
+    required Widget child,
+    required VoidCallback onTap,
+    Color? backgroundColor,
+    double? width,
+  }) => _keyShell(
+    onTap: onTap,
+    width: width,
+    backgroundColor: backgroundColor ?? t.serviceKeyBackground,
+    child: child,
+  );
 
   Widget _buildKey(String key) {
     final alt = _numberMode ? null : _layout.longPressAlternatives[key];
@@ -191,7 +201,8 @@ class _FullKeyboardState extends State<FullKeyboard> {
               _uppercase ? alt.toUpperCase() : alt,
               style: TextStyle(
                 fontSize: t.keyTextSize * 0.55,
-                color: t.keySecondaryTextColor,
+                color: t.keyHintColor ?? t.keySecondaryTextColor,
+                fontFamily: t.fontFamily,
               ),
             ),
           Text(
@@ -200,6 +211,7 @@ class _FullKeyboardState extends State<FullKeyboard> {
               fontSize: t.keyTextSize,
               color: t.keyTextColor,
               fontWeight: FontWeight.w500,
+              fontFamily: t.fontFamily,
             ),
           ),
         ],
@@ -209,7 +221,7 @@ class _FullKeyboardState extends State<FullKeyboard> {
 
   Widget _buildShiftKey() {
     final active = _shift != ShiftState.off;
-    return _keyShell(
+    return _serviceShell(
       onTap: _tapShift,
       backgroundColor: active ? t.keyActiveBackground : null,
       child: Icon(
@@ -228,23 +240,27 @@ class _FullKeyboardState extends State<FullKeyboard> {
       onLongPressStart: (_) => _startBackspaceRepeat(),
       onLongPressEnd: (_) => _stopBackspaceRepeat(),
       onLongPressCancel: _stopBackspaceRepeat,
-      child: _keyShell(
+      child: _serviceShell(
         onTap: widget.onBackspace,
-        child: Icon(Icons.backspace_outlined, color: t.keyTextColor),
+        child: Icon(
+          Icons.backspace_outlined,
+          color: t.backspaceKeyTextColor ?? t.keyTextColor,
+        ),
       ),
     );
   }
 
   Widget _buildSpecialText(String text, VoidCallback onTap, {double? width}) {
-    return _keyShell(
+    return _serviceShell(
       onTap: onTap,
       width: width,
       child: Text(
         text,
         style: TextStyle(
           color: t.keyTextColor,
-          fontSize: t.keyTextSize * 0.8,
+          fontSize: t.serviceKeyTextSize ?? t.keyTextSize * 0.8,
           fontWeight: FontWeight.w500,
+          fontFamily: t.fontFamily,
         ),
       ),
     );
@@ -256,10 +272,13 @@ class _FullKeyboardState extends State<FullKeyboard> {
 
     return Container(
       margin: const EdgeInsets.all(8),
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.all(t.keyboardPadding),
       decoration: BoxDecoration(
         color: t.keyboardBackground,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(t.keyboardBorderRadius),
+        border: t.keyboardBorderColor.a > 0
+            ? Border.all(color: t.keyboardBorderColor)
+            : null,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -301,15 +320,15 @@ class _FullKeyboardState extends State<FullKeyboard> {
                 _numberMode ? 'АБВ' : '123*/',
                 _toggleNumberMode,
               ),
-              _keyShell(
+              _serviceShell(
                 onTap: widget.onLeftArrow ?? () {},
                 child: Icon(Icons.keyboard_arrow_left, color: t.keyTextColor),
               ),
-              _keyShell(
+              _serviceShell(
                 onTap: widget.onRightArrow ?? () {},
                 child: Icon(Icons.keyboard_arrow_right, color: t.keyTextColor),
               ),
-              _keyShell(
+              _serviceShell(
                 onTap: () => widget.onKeyPressed(' '),
                 width: _spanWidth(3),
                 child: Icon(Icons.space_bar, color: t.keyTextColor),
@@ -319,7 +338,11 @@ class _FullKeyboardState extends State<FullKeyboard> {
                 onTap: widget.onSubmit,
                 width: _spanWidth(2),
                 backgroundColor: t.submitKeyBackground,
-                child: Icon(Icons.keyboard_return, color: t.keyTextColor),
+                isSubmit: true,
+                child: Icon(
+                  Icons.keyboard_return,
+                  color: t.submitKeyTextColor ?? t.keyTextColor,
+                ),
               ),
             ],
           ),

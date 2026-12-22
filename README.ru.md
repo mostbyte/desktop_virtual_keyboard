@@ -90,6 +90,17 @@ await DesktopVirtualKeyboard.init(
 
 Все цвета и размеры клавиш настраиваются через `VKTheme`: `keyboardBackground`, `keyBackground`, `keyTextColor`, `submitKeyBackground`, `keyWidth`/`keyHeight`/`keySpacing` и т.д. См. [virtual_keyboard_theme.dart](lib/virtual_keyboard_theme.dart).
 
+Готовые наборы токенов: `VKTheme.light()` и `VKTheme.dark()`. `VKTheme` - `ThemeExtension`, поэтому её можно положить в `ThemeData`:
+
+```dart
+MaterialApp(
+  theme: ThemeData(extensions: [VKTheme.light()]),
+  darkTheme: ThemeData(brightness: Brightness.dark, extensions: [VKTheme.dark()]),
+)
+```
+
+Клавиатуры и поля берут `VKTheme.of(context)`: тему из `ThemeData.extensions`, а если её нет - глобальную из `DesktopVirtualKeyboard.init(theme: ...)`. Без темы вид прежний. Дополнительные поля (все необязательные): `keyboardBorderColor`, `keyboardBorderRadius`, `keyboardPadding`, `serviceKeyBackground`, `keyBorderColor`, `keyPressedBackground`, `keyPressedScale`, `keyHintColor`, `submitKeyTextColor`, `backspaceKeyTextColor`, `serviceKeyTextSize`, `fontFamily`.
+
 ## Тесты
 
 ```bash

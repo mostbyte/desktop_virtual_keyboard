@@ -1,3 +1,10 @@
+## 0.2.0
+
+- Тема по токенам редизайна: `VKTheme.light()` и `VKTheme.dark()` (панель, клавиши, служебные клавиши, нажатие, Enter, подсказки, шрифт IBM Plex Sans).
+- `VKTheme` теперь `ThemeExtension`: `copyWith`, `lerp`, `VKTheme.of(context)`. Тему можно положить в `ThemeData.extensions`; без неё берётся глобальная из `DesktopVirtualKeyboard.init`.
+- Новые поля `VKTheme` (по умолчанию прежний вид): `keyboardBorderColor`, `keyboardBorderRadius`, `keyboardPadding`, `serviceKeyBackground`, `keyBorderColor`, `keyPressedBackground`, `keyPressedScale`, `keyHintColor`, `submitKeyTextColor`, `backspaceKeyTextColor`, `serviceKeyTextSize`, `fontFamily`.
+- Пример: переключатель светлой/тёмной темы.
+
 ## 0.1.3
 
 - Fix: `DropdownInput` с легаси-`options` больше не падает (`null as Object`), когда `index` элемента равен null, а генерик выведен в ненулевой тип — легаси-значения теперь приводятся к nullable `T?`.

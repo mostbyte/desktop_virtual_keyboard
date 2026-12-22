@@ -78,7 +78,7 @@ class DropdownInput<T> extends StatefulWidget {
 }
 
 class _DropdownInputState<T> extends State<DropdownInput<T>> {
-  VKTheme get t => DesktopVirtualKeyboard.theme;
+  VKTheme get t => VKTheme.of(context);
   String? _errorText;
   T? _selectedValue;
 
