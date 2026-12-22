@@ -25,17 +25,32 @@ void main() async {
   runApp(const MyApp());
 }
 
+/// Переключатель светлой/тёмной темы клавиатуры (VKTheme.light / VKTheme.dark).
+final ValueNotifier<bool> _darkMode = ValueNotifier(false);
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Desktop Virtual Keyboard — все кейсы',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const DemoPage(),
+    return ValueListenableBuilder<bool>(
+      valueListenable: _darkMode,
+      builder: (context, dark, _) {
+        final brightness = dark ? Brightness.dark : Brightness.light;
+        return MaterialApp(
+          title: 'Desktop Virtual Keyboard — все кейсы',
+          theme: ThemeData(
+            brightness: brightness,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: Colors.deepPurple,
+              brightness: brightness,
+            ),
+            // Тема клавиатуры и полей берётся из ThemeData.
+            extensions: [dark ? VKTheme.dark() : VKTheme.light()],
+          ),
+          home: const DemoPage(),
+        );
+      },
     );
   }
 }
@@ -97,6 +112,16 @@ class _DemoPageState extends State<DemoPage> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Desktop Virtual Keyboard — все кейсы'),
+        actions: [
+          ValueListenableBuilder<bool>(
+            valueListenable: _darkMode,
+            builder: (context, dark, _) => IconButton(
+              tooltip: 'Светлая / тёмная тема клавиатуры',
+              icon: Icon(dark ? Icons.light_mode : Icons.dark_mode),
+              onPressed: () => _darkMode.value = !dark,
+            ),
+          ),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(

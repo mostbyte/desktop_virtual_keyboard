@@ -105,6 +105,17 @@ FullKeyboard(
 
 All key colors and sizes are configurable via `VKTheme`: `keyboardBackground`, `keyBackground`, `keyTextColor`, `submitKeyBackground`, `keyWidth`/`keyHeight`/`keySpacing`, etc.
 
+Ready-made token sets: `VKTheme.light()` and `VKTheme.dark()`. `VKTheme` is a `ThemeExtension`, so it can live in `ThemeData`:
+
+```dart
+MaterialApp(
+  theme: ThemeData(extensions: [VKTheme.light()]),
+  darkTheme: ThemeData(brightness: Brightness.dark, extensions: [VKTheme.dark()]),
+)
+```
+
+Keyboards and inputs read `VKTheme.of(context)`: the theme from `ThemeData.extensions` if present, otherwise the global one from `DesktopVirtualKeyboard.init(theme: ...)`. Without any theme the look is unchanged. Extra fields (all optional): `keyboardBorderColor`, `keyboardBorderRadius`, `keyboardPadding`, `serviceKeyBackground`, `keyBorderColor`, `keyPressedBackground`, `keyPressedScale`, `keyHintColor`, `submitKeyTextColor`, `backspaceKeyTextColor`, `serviceKeyTextSize`, `fontFamily`.
+
 ## Tests
 
 ```bash
