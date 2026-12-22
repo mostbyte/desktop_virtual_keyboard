@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:desktop_virtual_keyboard/src/keyboard/vk_key.dart';
 import 'package:flutter/material.dart';
 import 'package:desktop_virtual_keyboard/desktop_virtual_keyboard.dart';
 
@@ -40,7 +41,7 @@ class NumberKeyboard extends StatefulWidget {
 }
 
 class _NumberKeyboardState extends State<NumberKeyboard> {
-  VKTheme get t => DesktopVirtualKeyboard.theme;
+  VKTheme get t => VKTheme.of(context);
 
   late final List<String> _digits;
 
@@ -57,28 +58,20 @@ class _NumberKeyboardState extends State<NumberKeyboard> {
       widget.decimalSeparator ?? DesktopVirtualKeyboard.decimalSeparator;
 
   Widget _buildKey(String text, {Color? backgroundColor, Color? textColor}) {
-    return Padding(
-      padding: EdgeInsets.all(t.keySpacing / 2),
-      child: Material(
-        color: backgroundColor ?? t.keyBackground,
-        borderRadius: BorderRadius.circular(t.keyBorderRadius),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(t.keyBorderRadius),
-          onTap: () => widget.onKeyPressed(text),
-          child: SizedBox(
-            width: t.numberKeyWidth,
-            height: t.numberKeyHeight,
-            child: Center(
-              child: Text(
-                text,
-                style: TextStyle(
-                  fontSize: t.keyTextSize * 1.2,
-                  color: textColor ?? t.keyTextColor,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          ),
+    // Цифры и разделители - обычные клавиши, "00"/"+" - служебные.
+    return VKKey(
+      theme: t,
+      width: t.numberKeyWidth,
+      height: t.numberKeyHeight,
+      backgroundColor: backgroundColor,
+      onTap: () => widget.onKeyPressed(text),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: t.keyTextSize * 1.2,
+          color: textColor ?? t.keyTextColor,
+          fontWeight: FontWeight.w500,
+          fontFamily: t.fontFamily,
         ),
       ),
     );
@@ -89,21 +82,13 @@ class _NumberKeyboardState extends State<NumberKeyboard> {
     required VoidCallback onTap,
     Color? backgroundColor,
   }) {
-    return Padding(
-      padding: EdgeInsets.all(t.keySpacing / 2),
-      child: Material(
-        color: backgroundColor ?? t.keyBackground,
-        borderRadius: BorderRadius.circular(t.keyBorderRadius),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(t.keyBorderRadius),
-          onTap: onTap,
-          child: SizedBox(
-            width: t.numberKeyWidth,
-            height: t.numberKeyHeight,
-            child: Center(child: child),
-          ),
-        ),
-      ),
+    return VKKey(
+      theme: t,
+      width: t.numberKeyWidth,
+      height: t.numberKeyHeight,
+      backgroundColor: backgroundColor,
+      onTap: onTap,
+      child: child,
     );
   }
 
@@ -131,10 +116,13 @@ class _NumberKeyboardState extends State<NumberKeyboard> {
         : _blank();
 
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.all(t.keyboardPadding),
       decoration: BoxDecoration(
         color: t.keyboardBackground,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(t.keyboardBorderRadius),
+        border: t.keyboardBorderColor.a > 0
+            ? Border.all(color: t.keyboardBorderColor)
+            : null,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -147,7 +135,10 @@ class _NumberKeyboardState extends State<NumberKeyboard> {
               _buildSpecialKey(
                 backgroundColor: t.backspaceKeyBackground,
                 onTap: widget.onBackspace,
-                child: Icon(Icons.backspace_outlined, color: t.keyTextColor),
+                child: Icon(
+                  Icons.backspace_outlined,
+                  color: t.backspaceKeyTextColor ?? t.keyTextColor,
+                ),
               ),
             ],
           ),
@@ -175,7 +166,10 @@ class _NumberKeyboardState extends State<NumberKeyboard> {
               _buildSpecialKey(
                 backgroundColor: t.submitKeyBackground,
                 onTap: widget.onSubmit,
-                child: Icon(Icons.keyboard_return, color: t.keyTextColor),
+                child: Icon(
+                  Icons.keyboard_return,
+                  color: t.submitKeyTextColor ?? t.keyTextColor,
+                ),
               ),
             ],
           ),

@@ -104,7 +104,7 @@ class Input extends StatefulWidget {
 }
 
 class _InputState extends State<Input> {
-  VKTheme get t => DesktopVirtualKeyboard.theme;
+  VKTheme get t => VKTheme.of(context);
   late final TextEditingController _controller = widget.controller ??
       TextEditingController(text: widget.initialValue);
   late final FocusNode _focusNode = widget.focusNode ?? FocusNode();
